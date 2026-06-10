@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saaya — Fotografer & Videografer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CARA EDIT CEPAT — cari teks di bawah ini untuk edit bagian:
+     - Nama       → cari: SAAYA
+     - Tagline    → cari: Capturing
+     - Statistik  → cari: 5+, 200+, 98%
+     - Layanan    → cari: svc-title
+     - Testimoni  → cari: testi-text
+     - Kontak     → cari: id="contact"
+     - Warna biru → cari: --accent-blue
+     - Warna ungu → cari: --accent-purple
+  ============================================================ */
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --glass-bg: rgba(255,255,255,0.08);
+    --glass-border: rgba(255,255,255,0.18);
+    --glass-hover: rgba(255,255,255,0.14);
+    --accent-blue: #7eb8f7;       /* GANTI WARNA BIRU DI SINI */
+    --accent-purple: #b49eff;     /* GANTI WARNA UNGU DI SINI */
+    --text-primary: #f0eeff;
+    --text-muted: rgba(220,215,255,0.65);
+    --blur: 18px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0818;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND ANIMASI */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 20% 20%, #1a0a4a 0%, transparent 60%),
+                radial-gradient(ellipse 60% 70% at 80% 80%, #0a1a4a 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 50%, #120520 0%, transparent 70%),
+                #080614;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: drift 12s ease-in-out infinite; }
+  .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, #5b21b6 0%, transparent 70%); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, #1d4ed8 0%, transparent 70%); bottom: -100px; right: -100px; animation-delay: -4s; }
+  .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, #7c3aed 0%, transparent 70%); top: 40%; left: 60%; animation-delay: -8s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(30px, -20px) scale(1.05); }
+    66%       { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  /* GLASS CARD */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+  }
+  .glass:hover { background: var(--glass-hover); transition: background 0.3s ease; }
+
+  /* LAYOUT */
+  main { position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 6rem 0; }
+
+  /* NAVIGASI */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(8,6,20,0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; letter-spacing: 0.15em; color: var(--text-primary); }
+  .nav-logo span { color: var(--accent-purple); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 4rem; }
+  .hero-inner { max-width: 780px; }
+  .hero-tag { display: inline-block; padding: 0.4rem 1.2rem; border: 1px solid var(--accent-purple); border-radius: 100px; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-purple); margin-bottom: 2rem; background: rgba(124,58,237,0.1); }
+
+  /* GANTI NAMA DI SINI ↓ */
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .hero-name em { font-style: italic; color: var(--accent-purple); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 300; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 2.5rem; }
+  .hero-desc { font-size: 0.95rem; line-height: 1.8; color: var(--text-muted); max-width: 520px; margin: 0 auto 3rem; }
+  .hero-cta { display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  .btn-primary { padding: 0.85rem 2.2rem; background: linear-gradient(135deg, #7c3aed, #2563eb); border: none; border-radius: 100px; color: white; font-size: 0.85rem; letter-spacing: 0.08em; font-weight: 500; cursor: pointer; text-decoration: none; transition: opacity 0.3s, transform 0.2s; display: inline-block; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-outline { padding: 0.85rem 2.2rem; border: 1px solid var(--glass-border); border-radius: 100px; color: var(--text-primary); font-size: 0.85rem; letter-spacing: 0.08em; cursor: pointer; text-decoration: none; background: var(--glass-bg); backdrop-filter: blur(10px); transition: border-color 0.3s, background 0.3s, transform 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--accent-purple); background: var(--glass-hover); transform: translateY(-2px); }
+
+  .scroll-hint { margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; animation: bounce 2s ease-in-out infinite; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--accent-purple)); }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* STATISTIK */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 2.5rem 0 0; }
+  .stat-card { padding: 1.8rem 1.5rem; text-align: center; transition: transform 0.3s; }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--accent-purple); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+
+  /* HEADER SECTION */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-blue); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.1; }
+  .section-title em { font-style: italic; color: var(--accent-purple); }
+
+  /* PORTFOLIO GRID */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .port-item { position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+  .port-item:hover { transform: scale(1.02); }
+  .port-item.large { grid-column: span 2; grid-row: span 2; }
+  .port-img { width: 100%; height: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .port-item.large .port-img { min-height: 400px; }
+
+  /* Placeholder gradient — GANTI DENGAN IMG SRC FOTO ASLI KAMU */
+  .img-a { background: linear-gradient(135deg, #1e0a4e, #0e2a6e, #1a1060); }
+  .img-b { background: linear-gradient(135deg, #0e1a4e, #1a0a5e); }
+  .img-c { background: linear-gradient(135deg, #180a4e, #0a2040); }
+  .img-d { background: linear-gradient(135deg, #2a0a4e, #0a1a4e); }
+  .img-e { background: linear-gradient(135deg, #0a1a5e, #1a0a3e); }
+
+  .img-icon { opacity: 0.3; font-size: 4rem; }
+  .port-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,3,20,0.85) 0%, transparent 50%); opacity: 0; transition: opacity 0.35s ease; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; }
+  .port-cat { font-size: 0.72rem; color: var(--accent-blue); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* LAYANAN */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .service-card { padding: 2rem 1.5rem; transition: transform 0.3s; }
+  .service-card:hover { transform: translateY(-6px); }
+  .svc-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(37,99,235,0.3)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.2rem; border: 1px solid rgba(124,58,237,0.3); }
+  .svc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .svc-desc { font-size: 0.85rem; line-height: 1.7; color: var(--text-muted); }
+
+  /* TENTANG */
+  #about .container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+  .about-visual { position: relative; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #200a5e, #0a1a5e, #050a2e); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+  .about-visual::before { content: ''; position: absolute; inset: 0; border: 1px solid var(--glass-border); border-radius: 16px; }
+  .about-visual .float-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; background: rgba(8,6,20,0.85); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.8rem 1.2rem; font-size: 0.78rem; }
+  .about-visual .float-badge strong { display: block; font-size: 1.2rem; color: var(--accent-purple); }
+  .about-text .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-blue); margin-bottom: 1rem; }
+  .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
+  .about-text h2 em { font-style: italic; color: var(--accent-purple); }
+  .about-text p { font-size: 0.92rem; line-height: 1.85; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .tag { padding: 0.35rem 1rem; border: 1px solid var(--glass-border); border-radius: 100px; font-size: 0.78rem; color: var(--text-muted); background: var(--glass-bg); }
+
+  /* TESTIMONI */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .testi-card { padding: 1.8rem; }
+  .testi-stars { color: var(--accent-purple); font-size: 0.85rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+  .testi-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; line-height: 1.6; color: var(--text-primary); margin-bottom: 1.2rem; }
+  .testi-author { font-size: 0.78rem; color: var(--text-muted); }
+  .testi-author strong { color: var(--text-primary); display: block; margin-bottom: 0.1rem; }
+
+  /* KONTAK */
+  #contact { text-align: center; }
+  .contact-card { max-width: 600px; margin: 0 auto; padding: 3.5rem 3rem; }
+  .contact-card h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; margin-bottom: 0.8rem; }
+  .contact-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2.5rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea { background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.9rem 1.2rem; color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.3s; resize: none; }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--text-muted); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent-purple); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2.5rem; border-top: 1px solid var(--glass-border); font-size: 0.78rem; color: var(--text-muted); }
+  .social-row { display: flex; justify-content: center; gap: 1.2rem; margin-bottom: 1.5rem; }
+  .social-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass-bg); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1rem; transition: border-color 0.3s, transform 0.2s; }
+  .social-btn:hover { border-color: var(--accent-purple); transform: translateY(-3px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .port-item.large { grid-column: span 2; }
+    .services-grid, .testi-grid, .stats-row { grid-template-columns: 1fr; }
+    #about .container { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<nav>
+  <!-- GANTI NAMA DI BAWAH INI -->
+  <div class="nav-logo">SAA<span>Y</span>A</div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Karya</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ===== HERO — EDIT BAGIAN INI UNTUK HALAMAN UTAMA ===== -->
+  <section id="hero">
+    <div class="hero-inner">
+      <!-- GANTI TEKS BADGE DI BAWAH -->
+      <div class="hero-tag">Fotografer & Videografer Profesional</div>
+      <!-- GANTI JUDUL BESAR DI BAWAH -->
+      <h1 class="hero-name">Capturing<br><em>Moments</em><br>in Light</h1>
+      <!-- GANTI SUBTITLE DI BAWAH -->
+      <p class="hero-sub">Fotografi · Sinematografi · Edisi Visual</p>
+      <!-- GANTI DESKRIPSI DI BAWAH -->
+      <p class="hero-desc">Saya percaya setiap momen menyimpan keindahan yang menunggu untuk diabadikan. Dengan mata artistik dan sentuhan teknis, saya mengubah kenangan menjadi karya visual yang tak terlupakan.</p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn-primary">Lihat Portofolio</a>
+        <a href="#contact" class="btn-outline">Hubungi Saya</a>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATISTIK — GANTI ANGKA-ANGKA DI BAWAH ===== -->
+  <div class="container" style="padding-bottom: 6rem;">
+    <div class="stats-row">
+      <div class="stat-card glass">
+        <div class="stat-num">5+</div>             <!-- GANTI ANGKA -->
+        <div class="stat-label">Tahun Pengalaman</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-num">200+</div>           <!-- GANTI ANGKA -->
+        <div class="stat-label">Proyek Selesai</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-num">98%</div>            <!-- GANTI ANGKA -->
+        <div class="stat-label">Klien Puas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PORTFOLIO — GANTI JUDUL & KATEGORI KARYA ===== -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Karya Terpilih</div>
+        <h2 class="section-title">Portofolio <em>Visual</em></h2>
+      </div>
+      <div class="portfolio-grid">
+
+        <!-- KARYA 1 — BESAR -->
+        <!-- Untuk ganti foto: hapus <span class="img-icon">...</span> dan ganti dengan <img src="images/foto1.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+        <div class="port-item large glass">
+          <div class="port-img img-a"><span class="img-icon">📸</span></div>
+          <div class="port-overlay">
+            <div class="port-title">Golden Hour Series</div>            <!-- GANTI JUDUL -->
+            <div class="port-cat">Fotografi Lanskap</div>               <!-- GANTI KATEGORI -->
+          </div>
+        </div>
+
+        <!-- KARYA 2 -->
+        <div class="port-item glass">
+          <div class="port-img img-b"><span class="img-icon">🎬</span></div>
+          <div class="port-overlay">
+            <div class="port-title">Wedding Cinematic</div>
+            <div class="port-cat">Videografi</div>
+          </div>
+        </div>
+
+        <!-- KARYA 3 -->
+        <div class="port-item glass">
+          <div class="port-img img-c"><span class="img-icon">💍</span></div>
+          <div class="port-overlay">
+            <div class="port-title">Intimate Moments</div>
+            <div class="port-cat">Fotografi Pernikahan</div>
+          </div>
+        </div>
+
+        <!-- KARYA 4 -->
+        <div class="port-item glass">
+          <div class="port-img img-d"><span class="img-icon">🌆</span></div>
+          <div class="port-overlay">
+            <div class="port-title">Urban Stories</div>
+            <div class="port-cat">Street Photography</div>
+          </div>
+        </div>
+
+        <!-- KARYA 5 -->
+        <div class="port-item glass">
+          <div class="port-img img-e"><span class="img-icon">✨</span></div>
+          <div class="port-overlay">
+            <div class="port-title">Brand Campaign</div>
+            <div class="port-cat">Commercial</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LAYANAN — EDIT 3 KARTU LAYANAN DI BAWAH ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Yang Saya Tawarkan</div>
+        <h2 class="section-title">Layanan <em>Kreatif</em></h2>
+      </div>
+      <div class="services-grid">
+
+        <!-- LAYANAN 1 -->
+        <div class="service-card glass">
+          <div class="svc-icon">📷</div>
+          <div class="svc-title">Fotografi Profesional</div>             <!-- GANTI NAMA LAYANAN -->
+          <div class="svc-desc">Dari pernikahan hingga editorial. Setiap gambar dirancang untuk menceritakan kisah yang mendalam dengan kualitas sinematik.</div>  <!-- GANTI DESKRIPSI -->
+        </div>
+
+        <!-- LAYANAN 2 -->
+        <div class="service-card glass">
+          <div class="svc-icon">🎥</div>
+          <div class="svc-title">Produksi Video</div>
+          <div class="svc-desc">Sinematografi berkelas cinematic untuk wedding film, brand video, dokumenter, dan konten kreatif yang memukau.</div>
+        </div>
+
+        <!-- LAYANAN 3 -->
+        <div class="service-card glass">
+          <div class="svc-icon">🎨</div>
+          <div class="svc-title">Editing & Retouching</div>
+          <div class="svc-desc">Post-production profesional dengan color grading khusus untuk menghadirkan mood dan estetika visual yang konsisten.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TENTANG SAYA — EDIT TEKS BIO DI BAWAH ===== -->
+  <section id="about">
+    <div class="container">
+      <!-- FOTO PROFIL: Ganti background div ini dengan <img src="images/profil.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+      <div class="about-visual">
+        <span style="opacity:0.15; font-size: 6rem;">📷</span>
+        <div class="float-badge">
+          <strong>5+ Tahun</strong>       <!-- GANTI ANGKA -->
+          Di Industri Kreatif
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">Tentang Saya</div>
+        <h2>Saya <em>Saaya</em>,<br>Visual Storyteller</h2>   <!-- GANTI NAMA & JABATAN -->
+        <p>Saya percaya bahwa fotografi dan videografi bukan sekadar mendokumentasikan — melainkan seni menceritakan emosi, keindahan, dan kebenaran sebuah momen yang tak mungkin terulang.</p>   <!-- GANTI PARAGRAF 1 -->
+        <p>Dengan latar belakang desain visual dan pengalaman lebih dari 5 tahun, saya telah membantu ratusan klien mengabadikan momen terpenting dalam hidup mereka dengan sentuhan artistik yang khas.</p>  <!-- GANTI PARAGRAF 2 -->
+        <!-- GANTI SKILL TAGS DI BAWAH — tambah atau hapus sesuai keahlian kamu -->
+        <div class="skills-tags">
+          <span class="tag">Sony Alpha</span>
+          <span class="tag">DJI Drone</span>
+          <span class="tag">Lightroom</span>
+          <span class="tag">Premiere Pro</span>
+          <span class="tag">Color Grading</span>
+          <span class="tag">After Effects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONI — EDIT 3 ULASAN KLIEN DI BAWAH ===== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Ulasan Klien</div>
+        <h2 class="section-title">Kata <em>Mereka</em></h2>
+      </div>
+      <div class="testi-grid">
+
+        <!-- TESTIMONI 1 -->
+        <div class="testi-card glass">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Saaya berhasil menangkap setiap emosi di hari pernikahan kami dengan cara yang tidak pernah kami bayangkan sebelumnya."</div>  <!-- GANTI ULASAN -->
+          <div class="testi-author"><strong>Rina & Dimas</strong>Klien Wedding</div>  <!-- GANTI NAMA & KETERANGAN -->
+        </div>
+
+        <!-- TESTIMONI 2 -->
+        <div class="testi-card glass">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Hasil video kampanye brand kami jauh melebihi ekspektasi. Kualitasnya benar-benar setara production house besar."</div>
+          <div class="testi-author"><strong>Hana Wijaya</strong>Marketing Director, Lumina Brand</div>
+        </div>
+
+        <!-- TESTIMONI 3 -->
+        <div class="testi-card glass">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Profesional, kreatif, dan sangat memahami visi klien. Color grading-nya selalu membuat foto terasa hidup."</div>
+          <div class="testi-author"><strong>Budi Santoso</strong>Klien Foto Keluarga</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK — EDIT TEKS DAN EMAIL DI BAWAH ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Mulai Proyek</div>
+        <h2 class="section-title">Mari <em>Berkolaborasi</em></h2>
+      </div>
+      <div class="contact-card glass">
+        <h2>Ceritakan Momen Anda</h2>
+        <p>Ada proyek yang ingin diwujudkan? Saya siap mendengar dan mewujudkan visi visual Anda bersama.</p>
+        <!-- UNTUK BUAT FORM BERFUNGSI: Daftar di formspree.io (gratis), ganti action="https://formspree.io/f/KODE_KAMU" -->
+        <form class="contact-form" action="https://formspree.io/f/GANTI_DENGAN_KODE_KAMU" method="POST">
+          <input type="text" name="nama" placeholder="Nama Lengkap" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="text" name="proyek" placeholder="Jenis Proyek (Wedding / Brand / Portrait / dll)" />
+          <textarea name="pesan" rows="4" placeholder="Ceritakan tentang proyek Anda..."></textarea>
+          <button type="submit" class="btn-primary" style="width: 100%; border-radius: 10px; font-size: 0.88rem;">Kirim Pesan ✦</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER — GANTI LINK SOSMED DAN TAHUN ===== -->
+<footer>
+  <div class="social-row">
+    <a class="social-btn" href="https://instagram.com/AKUN_INSTAGRAM_KAMU" target="_blank">📷</a>  <!-- GANTI LINK IG -->
+    <a class="social-btn" href="https://youtube.com/@AKUN_KAMU" target="_blank">🎬</a>             <!-- GANTI LINK YT -->
+    <a class="social-btn" href="mailto:EMAIL_KAMU@gmail.com">✉️</a>                               <!-- GANTI EMAIL -->
+    <a class="social-btn" href="https://linkedin.com/in/AKUN_KAMU" target="_blank">💼</a>          <!-- GANTI LINK LINKEDIN -->
+  </div>
+  <p>© 2024 Saaya — Fotografer & Videografer. Semua hak dilindungi.</p>  <!-- GANTI TAHUN & NAMA -->
+</footer>
+
+</body>
+</html>
